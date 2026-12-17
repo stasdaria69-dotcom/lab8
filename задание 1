@@ -1,0 +1,46 @@
+#include <iostream>
+using namespace std;
+int main() {
+    int n;
+    cout << "Введите количество дней: ";
+    cin >> n;
+while (n <= 0 || n > 100) {
+        cout << "Ошибка, введите число от 1 до 100: ";
+        cin >> n;
+    }
+int expenses[100];
+    cout << "Введите расходы по дням (0..100):" << endl;
+    for (int i = 0; i < n; i++) {
+        cin >> expenses[i];
+        while (expenses[i] < 0 || expenses[i] > 100) {
+            cout << "Неверно (нужно 0..100), повторите для дня " << i << ": ";
+            cin >> expenses[i];
+        }
+    }
+int B;
+    cout << "Введите бюджет B (0..1000): ";
+    cin >> B;
+    while (B < 0 || B > 1000) {
+        cout << "Неверно (нужно 0..1000), повторите: ";
+        cin >> B;
+    }
+    int total = 0;
+    int firstExceedIndex = -1;
+    int maxExpense = expenses[0];
+    int maxIndex = 0;
+ for (int i = 0; i < n; i++) {
+        total += expenses[i];
+  if (firstExceedIndex == -1 && total > B) {
+            firstExceedIndex = i;
+        }
+ if (expenses[i] > maxExpense) {
+            maxExpense = expenses[i];
+            maxIndex = i;
+        }
+    }
+cout << "Итог расходов: " << total << endl;
+    cout << "Индекс первого дня превышения бюджета: " << firstExceedIndex << endl;
+    cout << "Максимальный расход: " << maxExpense << " (индекс " << maxIndex << ")" << endl;
+
+    return 0;
+}
