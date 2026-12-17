@@ -1,0 +1,46 @@
+#include <iostream>
+using namespace std;
+
+int countAffordablePairs(const int a[], int n, int limit) {
+    int count = 0;
+    for (int i = 0; i < n - 1; i++) {
+        if (a[i] + a[i + 1] <= limit) {
+            count++;
+        }
+    }
+    return count;
+}
+
+int main() {
+    int n;
+    cout << "Введите количество дней: ";
+    cin >> n;
+
+    while (n <= 0 || n > 100) {
+        cout << "Ошибка, введите число от 1 до 100: ";
+        cin >> n;
+    }
+
+    int expenses[100];
+    cout << "Введите расходы по дням (0..100):" << endl;
+    for (int i = 0; i < n; i++) {
+        cin >> expenses[i];
+        while (expenses[i] < 0 || expenses[i] > 100) {
+            cout << "Неверно (нужно 0..100), повторите для дня " << i << ": ";
+            cin >> expenses[i];
+        }
+    }
+
+    int limit;
+    cout << "Введите limit (0..200): ";
+    cin >> limit;
+    while (limit < 0 || limit > 200) {
+        cout << "Неверно (нужно 0..200), повторите: ";
+        cin >> limit;
+    }
+
+    int pairs = countAffordablePairs(expenses, n, limit);
+    cout << "Число соседних пар дней с суммой <= " << limit << ": " << pairs << endl;
+
+    return 0;
+}
