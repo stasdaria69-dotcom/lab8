@@ -1,0 +1,57 @@
+#include <iostream>
+using namespace std;
+ int main() {
+    const int tourists = 4;
+    const int days = 4;
+    int table[tourists][days];
+  cout << "Введите расходы 4 туристов за 4 дня (по строкам, 0..100):" << endl;
+    for (int i = 0; i < tourists; i++) {
+        for (int j = 0; j < days; j++) {
+            cin >> table[i][j];
+            while (table[i][j] < 0 || table[i][j] > 100) {
+                cout << "Неверно (нужно 0..100), повторите [" << i << "][" << j << "]: ";
+                cin >> table[i][j];
+            }
+        }
+    }
+ int minTouristSum = 0;
+    int minTouristIndex = 0;
+  cout << "Расходы каждого туриста:" << endl;
+    for (int i = 0; i < tourists; i++) {
+        int touristSum = 0;
+for (int j = 0; j < days; j++) {
+            touristSum += table[i][j];
+        }
+        cout << "Турист " << i << ": " << touristSum << endl;
+
+        if (i == 0 || touristSum < minTouristSum) {
+            minTouristSum = touristSum;
+            minTouristIndex = i;
+        }
+    }
+  cout << "Расходы каждого дня:" << endl;
+    int daySums[days];
+    for (int j = 0; j < days; j++) {
+        daySums[j] = 0;
+        for (int i = 0; i < tourists; i++) {
+            daySums[j] += table[i][j];
+        }
+        cout << "День " << j << ": " << daySums[j] << endl;
+    }
+   cout << "Дни, когда общие расходы больше 200 (индексы): ";
+    bool foundDays = false;
+    for (int j = 0; j < days; j++) {
+        if (daySums[j] > 200) {
+cout << j << " ";
+            foundDays = true;
+        }
+    }
+    if (!foundDays) {
+        cout << "нет";
+    }
+    cout << endl;
+ cout << "Турист с минимальной суммой: индекс " << minTouristIndex
+         << " (сумма " << minTouristSum << ")" << endl;
+
+    return 0;
+}
